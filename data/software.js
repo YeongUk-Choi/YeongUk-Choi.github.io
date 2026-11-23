@@ -11,7 +11,7 @@
 //     version:  "1.0", date: "2026-10-12",
 //     license:  "MIT",                             // 없으면 생략 → "ask before reuse" 로 뜬다
 //     caveat:   "어디까지 검증했는지",                // 주황 줄로 받기 버튼 위에 뜬다
-//     cite:     "YeongUk Choi, ... (2026)",        // 논문에 쓸 때 인용할 문장 (선택)
+//     cite:     "Yeong Uk Choi, ... (2026)",        // 논문에 쓸 때 인용할 문장 (선택)
 //     icon:     "assets/img/software/<slug>-icon.svg", // 앱 아이콘 (그림 위 왼쪽)
 //     sub:      "Command line · powder XRD",        // 이름 아래 한 줄
 //     image:    "assets/img/software/<slug>.jpg",   // 왼쪽 대표 그림 (프로그램 화면)

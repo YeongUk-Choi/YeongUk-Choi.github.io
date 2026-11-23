@@ -5,7 +5,7 @@
   const words = {
     en: {
       back: "← Software", eyebrow: "THIN-FILM X-RAY DIFFRACTION",
-      description: "Simulate and fit symmetric θ–2θ scans in your browser. Enter your shared lab code, or request one from YeongUk Choi.",
+      description: "Simulate and fit symmetric θ–2θ scans in your browser. Enter your shared lab code, or request one from Yeong Uk Choi.",
       code: "Shared lab code", open: "Open XRD Studio", request: "Request a lab code ↗",
       accessNote: "The app can also be opened directly at its URL.",
       lock: "End session", checking: "Checking your lab code…", loading: "Opening XRD Studio…",
@@ -14,7 +14,7 @@
       wrong: "The lab code is incorrect.", denied: "Please check your lab code and try again.",
       lockout: "Too many incorrect codes. Please try again in 10 minutes.",
       network: "The code service could not be reached. Please try again.",
-      config: "The code service is not ready. Please contact YeongUk Choi.",
+      config: "The code service is not ready. Please contact Yeong Uk Choi.",
       appError: "The app could not be loaded. Please refresh the page and try again.",
     },
     ko: {

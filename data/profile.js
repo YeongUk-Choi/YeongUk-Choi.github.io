@@ -2,7 +2,7 @@
 // 2026-09-22 UK 확정: 이름·직함·소속·이메일·사진·Scholar 링크. 영문만 사용(한글 병기 없음).
 window.SITE = window.SITE || {};
 window.SITE.profile = {
-  name: "YeongUk Choi",
+  name: "Yeong Uk Choi",
   nameKo: "",                                  // 영문만 사용 (UK 지시 2026-09-22)
   title: "M.S. & Ph.D. Candidate",
   affiliation: "Department of Physics, Inha University",
