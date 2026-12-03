@@ -6,13 +6,15 @@
 //   method: growth method                     note: optional extra line under the method
 //   paper: optional { doi, label } — the paper these crystals are in, linked from the card
 // Photos 1–4 are cut from UK's figure (5 mm bars, UK); FeSe pair from UK's second figure.
+// Fe₁.₁Sb and RuO₂ are centred on the crystals (UK, 2026-12-03). Each sits right under its label,
+// so the crop keeps the label, as VO₂ and NbSe₂ do; that also keeps the scale bar in the frame.
 // Growth methods: VO₂ and NbSe₂ from the abstracts of the linked papers; FeSe, Fe₁.₁Sb and RuO₂
 // as UK described them (2026-12-03).
 window.SITE = window.SITE || {};
 window.SITE.crystals = [
-  { material: "Fe11Sb", label: "Fe₁.₁Sb", img: "assets/img/crystals/fe11sb.jpg", w: 460, h: 460, scale: "5 mm",
+  { material: "Fe11Sb", label: "Fe₁.₁Sb", img: "assets/img/crystals/fe11sb.jpg", w: 564, h: 564, scale: "5 mm",
     method: "CVT · I₂" },
-  { material: "RuO2",   label: "RuO₂",    img: "assets/img/crystals/ruo2.jpg",   w: 453, h: 453, scale: "5 mm",
+  { material: "RuO2",   label: "RuO₂",    img: "assets/img/crystals/ruo2.jpg",   w: 514, h: 514, scale: "5 mm",
     method: "RuO₂ powder heated in an alumina crucible" },
   { material: "VO2",    label: "VO₂",     img: "assets/img/crystals/vo2.jpg",    w: 569, h: 584, scale: "5 mm",
     method: "Self-flux · V₂O₅ melt",
