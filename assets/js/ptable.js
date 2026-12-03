@@ -91,15 +91,20 @@
   // Single-crystal photos under the table. A card lights its compound up, the way a chip does.
   function buildCrystals() {
     const box = document.getElementById("xtal-row"); if (!box || !XTALS.length) return;
-    XTALS.forEach(x => {
+    XTALS.forEach((x, i) => {
       const m = MATS.find(k => k.id === x.material);
       const b = document.createElement(m ? "button" : "div");
       b.className = "xtal"; b.dataset.mat = x.material || "";
-      b.style.setProperty("--ar", (x.w / x.h).toFixed(4));
       const alt = `${x.label}${x.phase ? " (" + x.phase.toLowerCase() + ")" : ""} single crystals${x.scale ? ", scale bar " + x.scale : ""}`;
-      b.innerHTML = `<img src="${x.img}" width="${x.w}" height="${x.h}" alt="${alt}" loading="lazy" decoding="async">
+      // A source-panel view keeps the original pixels, including labels and scale bars.
+      const photo = x.crop
+        ? `<svg viewBox="${x.crop.join(" ")}" role="img" aria-label="${alt}" focusable="false" preserveAspectRatio="xMidYMid meet">
+            <defs><clipPath id="xtal-crop-${i}"><rect x="${x.crop[0]}" y="${x.crop[1]}" width="${x.crop[2]}" height="${x.crop[3]}" /></clipPath></defs>
+            <image href="${x.img}" width="${x.w}" height="${x.h}" clip-path="url(#xtal-crop-${i})" /></svg>`
+        : `<img src="${x.img}" width="${x.w}" height="${x.h}" alt="${alt}" loading="lazy" decoding="async">`;
+      b.innerHTML = `<span class="xtal-photo">${photo}</span>
         <span class="cap"><b>${x.label}</b>${x.phase ? `<span class="ph">${x.phase}</span>` : ""}
-        <span class="meta">${x.method ? x.method + " · " : ""}${x.scale ? `<i class="bar" title="scale bar"></i>${x.scale}` : ""}</span></span>`;
+        <span class="meta">${x.method ? x.method + " · " : ""}${x.scale ? `Scale bar: ${x.scale}` : ""}</span></span>`;
       if (m) b.addEventListener("click", () => {
         select(m.id);
         document.querySelector(".pt-grid").scrollIntoView({ behavior: "smooth", block: "start" });
