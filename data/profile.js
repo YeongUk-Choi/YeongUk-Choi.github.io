@@ -9,7 +9,7 @@ window.SITE.profile = {
   labs: "QFML & NMPL",                         // 연구실 (소속 뒤에 붙여 표시)
   hero: "Grow new materials — measure what emerges.",
   heroPoints: [                                // 첫 화면 개조식 요약 (UK 지시 2026-09-24). k = 라벨, v = 문자열 또는 줄 배열
-    { k: "Grow",        v: ["Single crystal · FeSe, NbSe₂, FeSb", "Thin film · VO₂, LSMO, YBCO"] },
+    { k: "Grow",        v: ["Single crystal · VO₂, RuO₂, NbSe₂, FeSe, Fe₁.₁Sb", "Thin film · VO₂, LSMO, YBCO"] },
     { k: "PPMS",        v: ["1.8–400 K · ±9 T", "R(T) · R(H) · Hall effect · VSM · heat capacity · angle-dependent"] },
     { k: "Synchrotron", v: "XRD · XPS · XAS" },
     { k: "Software",    v: "COMSOL Multiphysics · VESTA · FullProf (Rietveld refinement)" }

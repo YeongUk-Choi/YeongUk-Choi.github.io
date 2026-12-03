@@ -93,8 +93,10 @@
     const box = document.getElementById("xtal-row"); if (!box || !XTALS.length) return;
     XTALS.forEach((x, i) => {
       const m = MATS.find(k => k.id === x.material);
-      const b = document.createElement(m ? "button" : "div");
-      b.className = "xtal"; b.dataset.mat = x.material || "";
+      // The card is a plain box: the button inside lights the table up, the paper link sits
+      // beside it (a link inside a button is not valid HTML).
+      const card = document.createElement("div");
+      card.className = "xtal"; card.dataset.mat = x.material || "";
       const alt = `${x.label}${x.phase ? " (" + x.phase.toLowerCase() + ")" : ""} single crystals${x.scale ? ", scale bar " + x.scale : ""}`;
       // A source-panel view keeps the original pixels, including labels and scale bars.
       const photo = x.crop
@@ -102,14 +104,18 @@
             <defs><clipPath id="xtal-crop-${i}"><rect x="${x.crop[0]}" y="${x.crop[1]}" width="${x.crop[2]}" height="${x.crop[3]}" /></clipPath></defs>
             <image href="${x.img}" width="${x.w}" height="${x.h}" clip-path="url(#xtal-crop-${i})" /></svg>`
         : `<img src="${x.img}" width="${x.w}" height="${x.h}" alt="${alt}" loading="lazy" decoding="async">`;
-      b.innerHTML = `<span class="xtal-photo">${photo}</span>
-        <span class="cap"><b>${x.label}</b>${x.phase ? `<span class="ph">${x.phase}</span>` : ""}
-        <span class="meta">${x.method ? x.method + " · " : ""}${x.scale ? `Scale bar: ${x.scale}` : ""}</span></span>`;
-      if (m) b.addEventListener("click", () => {
+      const body = `<span class="xtal-photo">${photo}</span>
+        <span class="cap"><b>${x.label}</b><span class="ph">${x.phase || ""}</span>
+        ${x.method ? `<span class="how">${x.method}</span>` : ""}${x.note ? `<span class="note">${x.note}</span>` : ""}
+        ${x.scale ? `<span class="meta">Scale bar: ${x.scale}</span>` : ""}</span>`;
+      const paper = x.paper && x.paper.doi
+        ? `<a class="xtal-paper" href="https://doi.org/${x.paper.doi}" target="_blank" rel="noopener">Paper · ${x.paper.label || x.paper.doi} ↗</a>` : "";
+      card.innerHTML = (m ? `<button type="button" class="xtal-sel">${body}</button>` : `<div class="xtal-sel">${body}</div>`) + paper;
+      if (m) card.querySelector("button").addEventListener("click", () => {
         select(m.id);
         document.querySelector(".pt-grid").scrollIntoView({ behavior: "smooth", block: "start" });
       });
-      box.append(b);
+      box.append(card);
     });
     document.getElementById("crystals").hidden = false;
   }
