@@ -36,11 +36,14 @@ window.SITE.materials = [
     blurb: "Iron selenide, an iron-based superconductor." },
   { id: "NbSe2",  label: "NbSe₂",  formula: "NbSe₂",  family: "chalcogenides", elements: ["Nb","Se"],
     blurb: "Layered niobium diselenide, a van der Waals superconductor." },
-  // ---- Metals & intermetallics (3)
+  // ---- Metals & intermetallics (4)
   { id: "Nb3Sn",  label: "Nb₃Sn",  formula: "Nb₃Sn",  family: "metals", elements: ["Nb","Sn"],
     blurb: "A15 intermetallic superconductor used in high-field magnets." },
   { id: "Ni80Fe20", label: "Ni₀.₈Fe₀.₂", formula: "Ni₀.₈Fe₀.₂", family: "metals", elements: ["Ni","Fe"],
     blurb: "Permalloy, a soft ferromagnetic alloy." },
   { id: "NiMnSb", label: "NiMnSb", formula: "NiMnSb", family: "metals", elements: ["Ni","Mn","Sb"],
-    blurb: "Half-Heusler compound predicted to be half-metallic." }
+    blurb: "Half-Heusler compound predicted to be half-metallic." },
+  // Fe₁.₁Sb: 2026-12-02 추가 — UK 단결정 사진(data/crystals.js)에 짝이 되는 항목.
+  { id: "Fe11Sb", label: "Fe₁.₁Sb", formula: "Fe₁.₁Sb", family: "metals", elements: ["Fe","Sb"],
+    blurb: "Iron antimonide with excess iron, grown as single crystals." }
 ];

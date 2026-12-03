@@ -1,7 +1,7 @@
 /* Periodic table of materials. Grey map of every material; the selected one glows violet→orange.
    Rules (2026-09-21): tabs by family, default VO₂, dopants dashed, abbreviations large / formula small. */
 (function () {
-  const S = window.SITE || {}; const MATS = S.materials || []; const FAMS = S.families || [];
+  const S = window.SITE || {}; const MATS = S.materials || []; const FAMS = S.families || []; const XTALS = S.crystals || [];
   const SYMS = ("H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr " +
     "Rb Sr Y Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te I Xe Cs Ba La Ce Pr Nd Pm Sm Eu Gd Tb Dy Ho Er Tm Yb Lu " +
     "Hf Ta W Re Os Ir Pt Au Hg Tl Pb Bi Po At Rn Fr Ra Ac Th Pa U Np Pu Am Cm Bk Cf Es Fm Md No Lr " +
@@ -88,6 +88,26 @@
       ${m.abbr ? `<div class="frm">${m.formula}</div>` : ""}<p>${m.blurb || ""}</p>${m.url ? `<p><a class="btn" href="${m.url}">Research page ↗</a></p>` : ""}</div>
       <div class="els">${m.elements.map(s => `<div class="el">${s}</div>`).join("")}${(m.dopants || []).map(s => `<div class="el dop">${s}</div>`).join("")}</div>`;
   }
+  // Single-crystal photos under the table. A card lights its compound up, the way a chip does.
+  function buildCrystals() {
+    const box = document.getElementById("xtal-row"); if (!box || !XTALS.length) return;
+    XTALS.forEach(x => {
+      const m = MATS.find(k => k.id === x.material);
+      const b = document.createElement(m ? "button" : "div");
+      b.className = "xtal"; b.dataset.mat = x.material || "";
+      b.style.setProperty("--ar", (x.w / x.h).toFixed(4));
+      const alt = `${x.label}${x.phase ? " (" + x.phase.toLowerCase() + ")" : ""} single crystals${x.scale ? ", scale bar " + x.scale : ""}`;
+      b.innerHTML = `<img src="${x.img}" width="${x.w}" height="${x.h}" alt="${alt}" loading="lazy" decoding="async">
+        <span class="cap"><b>${x.label}</b>${x.phase ? `<span class="ph">${x.phase}</span>` : ""}
+        <span class="meta">${x.method ? x.method + " · " : ""}${x.scale ? `<i class="bar" title="scale bar"></i>${x.scale}` : ""}</span></span>`;
+      if (m) b.addEventListener("click", () => {
+        select(m.id);
+        document.querySelector(".pt-grid").scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+      box.append(b);
+    });
+    document.getElementById("crystals").hidden = false;
+  }
   function update() {
     const svg = document.getElementById("ptable"); const vis = new Set(visible().map(m => m.id));
     svg.querySelectorAll(".bond").forEach(p => p.classList.toggle("hidden", !vis.has(p.dataset.id)));
@@ -102,9 +122,10 @@
       (m.dopants || []).forEach(s => { const e = BY[s]; g.append(mk("circle", { cx: cx(e), cy: cy(e), r: CELL / 2 - 4, class: "node dop" })); svg.querySelector(`.sym[data-sym="${s}"]`).classList.add("lit"); });
     }
     renderTabs(); renderChips(); renderDetail();
+    document.querySelectorAll(".xtal").forEach(b => b.classList.toggle("active", b.dataset.mat === selected));
     history.replaceState(null, "", "#" + selected);
   }
   function select(id) { selected = id; const m = MATS.find(x => x.id === id); if (family !== "all" && m && m.family !== family) family = "all"; update(); }
 
-  document.addEventListener("DOMContentLoaded", () => { build(); update(); });
+  document.addEventListener("DOMContentLoaded", () => { build(); buildCrystals(); update(); });
 })();
