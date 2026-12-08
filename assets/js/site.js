@@ -87,6 +87,8 @@
     if (sub) sub.textContent = soon.length ? `next 2 months · ${soon.length}` : "next 2 months";
     $("#n-mats").textContent = mats.length;
     $("#focus-line").textContent = S.focusLine || "";
+    const live = S.focusLive, liveA = $("#focus-live");
+    if (live && live.url && liveA) { liveA.href = live.url; liveA.textContent = `${live.label || "Live"} ↗`; liveA.hidden = false; }
     $("#meas-sub").textContent = meas.filter(m => m.featured).map(m => m.name).join(" · ");
     // mini bond motif for materials tile
     const now = mats.find(m => m.now) || mats[0];
@@ -266,7 +268,11 @@
     }
     flush(); closeList(); return out;
   }
-  function renderFocus() { $("#focus-body").innerHTML = md(S.focusMarkdown || ""); }
+  function renderFocus() {
+    const live = S.focusLive;
+    $("#focus-body").innerHTML = md(S.focusMarkdown || "") + (live && live.url
+      ? `<p class="focus-live"><a class="btn" href="${esc(live.url)}" target="_blank" rel="noopener">${esc(live.label || "Live")} ↗</a></p>` : "");
+  }
 
   window.Site = { renderChrome, renderHome, renderMeasurements, renderPublications, renderSchedule, renderFocus, renderMonth };
   document.addEventListener("DOMContentLoaded", () => {

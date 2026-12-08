@@ -94,6 +94,18 @@ h1.page { font-size: clamp(34px, 4.5vw, 56px); letter-spacing: -0.03em; line-hei
   background: radial-gradient(closest-side, rgba(251,146,60,0.35), transparent); filter: blur(20px); pointer-events: none;
 }
 .tile.focus .t-num { font-size: clamp(24px, 2.6vw, 34px); letter-spacing: -0.025em; line-height: 1.15; margin-top: 18px; }
+/* A tile that holds a second link: the whole tile is a cover link, the inner link sits above it
+   (a link inside a link is not valid HTML). */
+.tile-cover { position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
+.tile-cover:focus-visible { outline: 2px solid var(--violet-2); outline-offset: -2px; }
+.tile .t-live {
+  position: relative; z-index: 2; align-self: flex-start; display: inline-flex; align-items: center; gap: 6px;
+  margin-top: 14px; padding: 7px 13px; border-radius: 999px; font-size: 13px; font-weight: 600; color: var(--fg);
+  background: rgba(5,5,7,0.35); border: 1px solid rgba(255,255,255,0.16); transition: background .2s ease, border-color .2s ease;
+}
+.tile .t-live:hover { background: rgba(5,5,7,0.55); border-color: rgba(255,255,255,0.3); }
+.tile .t-live[hidden] { display: none; }
+.prose .focus-live { margin-top: 26px; }
 .tile.white { background: #f5f5f7; color: #0a0a0c; border-color: transparent; }
 .tile.white .t-label, .tile.white .t-sub { color: rgba(10,10,12,0.6); }
 
