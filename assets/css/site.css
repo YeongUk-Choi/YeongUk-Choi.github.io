@@ -246,6 +246,7 @@ h1.page { font-size: clamp(34px, 4.5vw, 56px); letter-spacing: -0.03em; line-hei
 .cal-item.empty { border-left-color: var(--line); color: var(--fg-3); cursor: default; grid-template-columns: 1fr; }
 .cal-item .when { font-weight: 700; font-size: 17px; letter-spacing: -0.02em; display: flex; flex-direction: column; }
 .cal-item .when small { font-weight: 500; font-size: 12px; color: var(--fg-3); }
+.cal-item .when small.tm { color: var(--fg-2); font-size: 13px; font-weight: 600; }
 .cal-item .what b { font-weight: 600; font-size: 16px; }
 .cal-item .note { display: block; color: var(--fg-2); font-size: 14px; margin-top: 2px; }
 .cal-item .note.tent { color: var(--fg-3); font-size: 12.5px; }

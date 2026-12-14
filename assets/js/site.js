@@ -79,9 +79,9 @@
       list.innerHTML = "";
       if (!soon.length) list.append(el("li", "empty", "no dates in the next 2 months"));
       soon.forEach(ev => {
-        const li = el("li", ev.kind || "event"); const tent = tentativeDays(ev);
-        li.innerHTML = `<span class="when">${esc(fmtRange(ev))}</span><span class="what">${esc(ev.title)}${tent ? `<small>${esc(tent)}</small>` : ""}</span>`;
-        li.title = `${ev.title} · ${fmtRange(ev)}${tent ? " · " + tent : ""}`; list.append(li);
+        const li = el("li", ev.kind || "event"); const tent = tentativeDays(ev); const tm = timeOf(ev);
+        li.innerHTML = `<span class="when">${esc(fmtRange(ev))}</span><span class="what">${esc(ev.title)}${tm ? `<small>${esc(tm)}</small>` : ""}${tent ? `<small>${esc(tent)}</small>` : ""}</span>`;
+        li.title = `${ev.title} · ${fmtRange(ev)}${tm ? " " + tm : ""}${tent ? " · " + tent : ""}`; list.append(li);
       });
     }
     if (sub) sub.textContent = soon.length ? `next 2 months · ${soon.length}` : "next 2 months";
@@ -161,6 +161,8 @@
     if (ev.s.getMonth() === ev.e.getMonth()) return `${m(ev.s)} ${ev.s.getDate()}–${ev.e.getDate()}`;
     return `${m(ev.s)} ${ev.s.getDate()} – ${m(ev.e)} ${ev.e.getDate()}`;
   }
+  /* optional time of day, e.g. "15:30–16:30" (2026-12-14 UK: first event with a time) */
+  const timeOf = ev => (typeof ev.time === "string" && ev.time.trim()) ? ev.time.trim() : "";
   function tentativeDays(ev) {
     if (sameDay(ev.cs, ev.s) && sameDay(ev.ce, ev.e)) return "";
     const m = d => MONTHS[d.getMonth()].slice(0, 3); const parts = [];
@@ -194,13 +196,15 @@
       const a = Math.max(idx(ev.s), 0), b = Math.min(idx(ev.e), cells - 1);
       for (let w = Math.floor(a / 7); w <= Math.floor(b / 7); w++) {
         const c1 = Math.max(a, w * 7), c2 = Math.min(b, w * 7 + 6); const lane = lanes[w]++;
+        /* the band keeps the title only — a day cell is too narrow for a time as well; the time is in the tooltip and the lists */
+        const tm = timeOf(ev);
         const band = el("div", "ev " + (ev.kind || "event") + (c1 === idx(ev.s) ? " starts" : "") + (c2 === idx(ev.e) ? " ends" : ""), esc(ev.title));
         band.style.gridRow = String(w + 1); band.style.gridColumn = `${c1 % 7 + 1} / ${c2 % 7 + 2}`; band.style.setProperty("--lane", lane);
         /* tentative days (outside ev.cs..ev.ce): fade that part of the band, keep it one continuous piece */
         const n = c2 - c1 + 1; const clamp = v => Math.min(1, Math.max(0, v));
         const L = clamp((idx(ev.cs) - c1) / n), R = clamp((idx(ev.ce) + 1 - c1) / n);
         if (L > 0 || R < 1) { band.classList.add("tentative"); band.style.setProperty("--core-l", (L * 100).toFixed(2) + "%"); band.style.setProperty("--core-r", (R * 100).toFixed(2) + "%"); band.style.setProperty("--text-l", (L < 1 ? L * 100 : 0).toFixed(2) + "%"); }
-        const tent = tentativeDays(ev); band.title = `${ev.title} · ${fmtRange(ev)}${tent ? " · " + tent : ""}`; grid.append(band);
+        const tent = tentativeDays(ev); band.title = `${ev.title} · ${fmtRange(ev)}${tm ? " " + tm : ""}${tent ? " · " + tent : ""}`; grid.append(band);
       }
     });
     grid.style.setProperty("--lanes", Math.max(1, ...lanes));
@@ -213,7 +217,7 @@
     if (!up.length) list.append(el("li", "cal-item empty", "Nothing marked yet — every day is open by appointment."));
     up.forEach(ev => {
       const li = el("li", "cal-item " + (ev.kind || "event"));
-      li.innerHTML = `<span class="when">${esc(fmtRange(ev))}<small>${ev.s.getFullYear()}</small></span><span class="what"><b>${esc(ev.title)}</b>${ev.note ? `<span class="note">${esc(ev.note)}</span>` : ""}${tentativeDays(ev) ? `<span class="note tent">${esc(tentativeDays(ev))}</span>` : ""}</span>`;
+      li.innerHTML = `<span class="when">${esc(fmtRange(ev))}${timeOf(ev) ? `<small class="tm">${esc(timeOf(ev))}</small>` : ""}<small>${ev.s.getFullYear()}</small></span><span class="what"><b>${esc(ev.title)}</b>${ev.note ? `<span class="note">${esc(ev.note)}</span>` : ""}${tentativeDays(ev) ? `<span class="note tent">${esc(tentativeDays(ev))}</span>` : ""}</span>`;
       li.onclick = () => renderMonth(ev.s.getFullYear(), ev.s.getMonth()); list.append(li);
     });
     const box = $("#cal-embed");
