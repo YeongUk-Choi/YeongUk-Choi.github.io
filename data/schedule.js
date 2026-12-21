@@ -19,6 +19,8 @@ window.SITE.schedule = {
     // 2026-10-10 UK 지시: 11/20 하루, 예비군 훈련 (연구 외 개인 일정 = personal, 슬레이트)
     { start: "2026-11-20", title: "Military Service", kind: "personal", note: "Reserve forces training" },
     // 2026-12-14 UK 지시: 이번 주 수요일 12/16 15:30–16:30, 인하대 SEM (교내 장비지만 측정 일정이라 measurement, 초록)
-    { start: "2026-12-16", time: "15:30–16:30", title: "SEM (Inha Univ.)", kind: "measurement", note: "Inha University · SEM measurement" }
+    { start: "2026-12-16", time: "15:30–16:30", title: "SEM (Inha Univ.)", kind: "measurement", note: "Inha University · SEM measurement" },
+    // 2026-12-21 UK 지시(예약 확정 문자): 12/23(수) 13:30, 인하대 표준분석연구원 쇼트키 고분해능 SEM. 끝 시각은 문자에 없어 시작 시각만.
+    { start: "2026-12-23", time: "13:30", title: "SEM (Inha Univ.)", kind: "measurement", note: "Inha University · Schottky high-resolution SEM" }
   ]
 };
